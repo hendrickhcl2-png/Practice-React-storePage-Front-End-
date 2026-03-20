@@ -3,6 +3,11 @@ import Header from "../components/Header.jsx";
 function HomePage() {
   return (
     <>
+      <link
+        rel="icon"
+        type="image/svg+xml"
+        href="../../public/images/home-favicon.png"
+      />
       <title>Homepage</title>
       <Header />
       <div className="home-page">

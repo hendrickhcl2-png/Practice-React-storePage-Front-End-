@@ -3,6 +3,11 @@ import Header from "../components/Header.jsx";
 function OrdersPage() {
   return (
     <>
+      <link
+        rel="icon"
+        type="image/svg+xml"
+        href="../../public/images/orders-favicon.png"
+      />
       <title>Orders</title>
       <Header />
       <div className="orders-page">
