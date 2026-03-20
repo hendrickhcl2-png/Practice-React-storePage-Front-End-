@@ -3,12 +3,17 @@ import Header from "../components/Header.jsx";
 function TrackingPage() {
   return (
     <>
+      <link
+        rel="icon"
+        type="image/svg+xml"
+        href="../../public/images/tracking-favicon.png"
+      />
       <Header />
       <div className="tracking-page">
         <div className="order-tracking">
-          <a className="back-to-orders-link link-primary" href="/orders">
+          <Link className="back-to-orders-link link-primary" href="/orders">
             View all orders
-          </a>
+          </Link>
 
           <div className="delivery-date">Arriving on Monday, June 13</div>
 
@@ -20,7 +25,7 @@ function TrackingPage() {
 
           <img
             className="product-image"
-            src="images/products/athletic-cotton-socks-6-pairs.jpg"
+            src="/images/products/athletic-cotton-socks-6-pairs.jpg"
           />
 
           <div className="progress-labels-container">
