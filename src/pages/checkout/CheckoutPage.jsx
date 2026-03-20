@@ -1,5 +1,6 @@
 import CheckoutHeader from "./CheckouHeader.jsx";
 import "./CheckoutPage.css";
+
 function CheckoutPage() {
   return (
     <>
