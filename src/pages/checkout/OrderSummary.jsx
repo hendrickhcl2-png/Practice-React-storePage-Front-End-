@@ -1,6 +1,4 @@
-import { formatMoney } from "../../utils/money.js";
 import CartItemDetailsGrid from "./CartItemDetailsGrid.jsx";
-import DeliveryOptions from "./DeliveryOptions.jsx";
 import dayjs from "dayjs";
 
 function OrderSummary({ cart, deliveryOptions }) {
