@@ -7,8 +7,11 @@ import Header from "../components/Header.jsx";
 
 function TrackingPage({ cart }) {
   const { orderId, productId } = useParams();
-
   const [order, setProducts] = useState(null);
+  let isPreparing = false;
+  let isShipped = false;
+  let isDelivered = false;
+
   useEffect(() => {
     const getOrderProducts = async () => {
       const response = await axios.get(
@@ -22,6 +25,7 @@ function TrackingPage({ cart }) {
   if (!order) {
     return null;
   }
+
   const orderProduct = order.products.find((p) => {
     return p.productId === productId;
   });
@@ -34,6 +38,15 @@ function TrackingPage({ cart }) {
   let progressPercentage = (timePassedMs / totalTimeRequired) * 100;
   if (progressPercentage >= 100) progressPercentage = 100;
 
+  if (progressPercentage < 33) {
+    isPreparing = true;
+  }
+  if (progressPercentage >= 33 && progressPercentage < 100) {
+    isShipped = true;
+  }
+  if (progressPercentage === 100) {
+    isDelivered = true;
+  }
   return (
     <>
       <title>Tracking</title>
@@ -50,7 +63,7 @@ function TrackingPage({ cart }) {
           </Link>
 
           <div className="delivery-date">
-            Arriving on :
+            {progressPercentage >= 100 ? "Delivered on" : "Arriving on"} :
             {dayjs(orderProduct.estimatedDeliveryTimeMs).format("dddd, MMMM D")}
           </div>
 
@@ -61,9 +74,15 @@ function TrackingPage({ cart }) {
           <img className="product-image" src={orderProduct.product.image} />
 
           <div className="progress-labels-container">
-            <div className="progress-label">Preparing</div>
-            <div className="progress-label current-status">Shipped</div>
-            <div className="progress-label">Delivered</div>
+            <div className={`progresslabel ${isPreparing && "current-status"}`}>
+              Preparing
+            </div>
+            <div className={`progresslabel ${isShipped && "current-status"}`}>
+              Shipped
+            </div>
+            <div className={`progresslabel ${isDelivered && "current-status"}`}>
+              Delivered
+            </div>
           </div>
 
           <div className="progress-bar-container">
