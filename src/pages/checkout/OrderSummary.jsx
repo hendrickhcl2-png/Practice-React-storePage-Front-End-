@@ -1,7 +1,7 @@
 import CartItemDetailsGrid from "./CartItemDetailsGrid.jsx";
 import dayjs from "dayjs";
 
-function OrderSummary({ cart, deliveryOptions }) {
+function OrderSummary({ cart, deliveryOptions, loadCart }) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -22,6 +22,7 @@ function OrderSummary({ cart, deliveryOptions }) {
               <CartItemDetailsGrid
                 cartItem={cartItem}
                 deliveryOptions={deliveryOptions}
+                loadCart={loadCart}
               />
             </div>
           );
