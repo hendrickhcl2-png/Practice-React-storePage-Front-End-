@@ -34,7 +34,7 @@ function CheckoutPage({ cart }) {
 
         <div className="checkout-grid">
           <div className="order-summary">
-            {deliveryOptions.lenght > 0 &&
+            {deliveryOptions.length > 0 &&
               cart.map((cartItem) => {
                 const selectedDeliveryOption = deliveryOptions.find(
                   (deliveryOption) => {
@@ -125,12 +125,12 @@ function CheckoutPage({ cart }) {
           <div className="payment-summary">
             <div className="payment-summary-title">Payment Summary</div>
 
-            {payment.Summary && (
+            {paymentSummary && (
               <>
                 <div className="payment-summary-row">
                   <div>Items ({paymentSummary.totalItems}):</div>
                   <div className="payment-summary-money">
-                    {formatMoney(product.costCents)}
+                    {formatMoney(paymentSummary.productCostCents)}
                   </div>
                 </div>
 
