@@ -9,6 +9,7 @@ import NotFound from "./pages/NotFound.jsx";
 import "./App.css";
 
 function App() {
+  window.axios = axios;
   const [cart, setCart] = useState([]);
 
   const loadCart = async () => {

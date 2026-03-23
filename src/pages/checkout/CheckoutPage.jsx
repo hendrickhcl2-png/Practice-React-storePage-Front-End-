@@ -15,11 +15,16 @@ function CheckoutPage({ cart, loadCart }) {
         "/api/delivery-options?expand=estimatedDeliveryTime",
       );
       setDeliveryOptions(response.data);
-
-      response = await axios.get("/api/payment-summary");
-      setPaymentSummary(response.data);
     };
     fetchCheckoutData();
+  }, []);
+
+  useEffect(() => {
+    const getPaymentSummary = async () => {
+      const response = await axios.get("/api/payment-summary");
+      setPaymentSummary(response.data);
+    };
+    getPaymentSummary();
   }, [cart]);
 
   return (
