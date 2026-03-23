@@ -4,7 +4,7 @@ import { useState, useEffect, Fragment } from "react";
 import "./OrdersPage.css";
 import Header from "../../components/Header.jsx";
 
-function OrdersPage({ cart }) {
+function OrdersPage({ cart, loadCart }) {
   const [orders, setOrders] = useState([]);
   useEffect(() => {
     const getOrdersData = async () => {
@@ -25,7 +25,7 @@ function OrdersPage({ cart }) {
       <Header cart={cart} />
       <div className="orders-page">
         <div className="page-title">Your Orders</div>
-        <OrdersGrid orders={orders} />
+        <OrdersGrid orders={orders} loadCart={loadCart} />
       </div>
     </>
   );
